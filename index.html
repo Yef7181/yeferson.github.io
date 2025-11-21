@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mercado de frutas frescas: productos orgánicos, precios competitivos y entrega rápida. ¡Descubre la frescura!">
+    <meta name="keywords" content="frutas, mercado, orgánico, fresco, delivery">
+    <title>Mercado de Frutas Fresca - Calidad Suprema</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; }
+        .hero { background: url('https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center/cover; height: 70vh; display: flex; align-items: center; justify-content: center; color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .product-card { transition: transform 0.3s, box-shadow 0.3s; border-radius: 15px; overflow: hidden; }
+        .product-card:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .cart-icon { position: fixed; top: 20px; right: 20px; background: #ff6b6b; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; }
+        .weather { background: rgba(255,255,255,0.9); padding: 10px; border-radius: 10px; margin: 20px; }
+    </style>
+</head>
+<body>
+    <div class="cart-icon" onclick="showCart()">🛒 <span id="cart-count">0</span></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Frutas Fresca</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <section id="inicio" class="hero">
+        <div class="text-center">
+            <h1 class="display-1 fw-bold">¡Frutas Supremas!</h1>
+            <p class="lead">Frescura orgánica al máximo nivel. ¡Haz tu pedido ahora!</p>
+            <button class="btn btn-warning btn-lg" onclick="scrollToProducts()">Explorar Productos</button>
+        </div>
+    </section>
+    
+    <div class="weather container text-center">
+        <h5>Clima Actual (para sugerencias de frutas)</h5>
+        <p id="weather-info">Cargando...</p>
+    </div>
+    
+    <section id="productos" class="container my-5">
+        <h2 class="text-center mb-4">Nuestros Productos Estelares</h2>
+        <div class="row" id="product-list">
+            <!-- Productos dinámicos -->
+        </div>
+    </section>
+    
+    <section id="sobre" class="bg-light py-5">
+        <div class="container text-center">
+            <h2>Sobre Nuestro Mercado</h2>
+            <p class="lead">Somos guerreros de la frescura, ofreciendo frutas de temporada con certificación orgánica. ¡Únete a la revolución saludable!</p>
+        </div>
+    </section>
+    
+    <section id="contacto" class="container my-5">
+        <h2 class="text-center mb-4">Contáctanos</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <form id="contact-form">
+                    <div class="mb-3"><input type="text" class="form-control" placeholder="Nombre" required></div>
+                    <div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div>
+                    <div class="mb-3"><textarea class="form-control" placeholder="Mensaje" rows="4"></textarea></div>
+                    <button type="submit" class="btn btn-success">Enviar Mensaje</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d-122.419415484681!3d37.774929779759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064c6b3a0b%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1633024800000!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2023 Mercado de Frutas Fresca. Todos los derechos reservados. | <a href="#" class="text-warning">Política de Privacidad</a></p>
+        <div><a href="#" class="text-white me-3">Facebook</a> | <a href="#" class="text-white">Instagram</a></div>
+    </footer>
+    
+    <!-- Modal del Carrito -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tu Carrito</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cart-items"></div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button class="btn btn-success" onclick="checkout()">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Productos dinámicos
+        const products = [
+            { id: 1, name: 'Manzanas Orgánicas', price: 2.50, img: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+            { id: 2, name: 'Plátanos Maduros', price: 1.80, img: 'https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+            { id: 3, name: 'Naranjas Dulces', price: 3.00, img: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+            { id: 4, name: 'Fresas Frescas', price: 4.50, img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' }
+        ];
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            container.innerHTML = products.map(p => `
+                <div class="col-md-3 mb-4">
+                    <div class="card product-card">
+                        <img src="${p.img}" class="card-img-top" alt="${p.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${p.name}</h5>
+                            <p class="card-text">$${p.price}/kg</p>
+                            <button class="btn btn-primary" onclick="addToCart(${p.id})">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('¡Producto agregado con poder supremo!');
+        }
+        
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        
+        function showCart() {
+            const items = document.getElementById('cart-items');
+            items.innerHTML = cart.length ? cart.map((p, i) => `<p>${p.name} - $${p.price} <button class="btn btn-sm btn-danger" onclick="removeFromCart(${i})">Eliminar</button></p>`).join('') : '<p>Carrito vacío</p>';
+            new bootstrap.Modal(document.getElementById('cartModal')).show();
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showCart();
+        }
+        
+        function checkout() {
+            alert('¡Compra realizada! Gracias por elegir frutas supremas.');
+            cart = [];
+            localStorage.removeItem('cart');
+            updateCartCount();
+            bootstrap.Modal.getInstance(document.getElementById('cartModal')).hide();
+        }
+        
+        function scrollToProducts() {
+            document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // API de clima (ejemplo con OpenWeatherMap - reemplaza con tu API key)
+        fetch('https://api.openweathermap.org/data/2.5/weather?q=Madrid&appid=TU_API_KEY&units=metric&lang=es')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('weather-info').textContent = `Temperatura: ${data.main.temp}°C, ${data.weather[0].description}. ¡Perfecto para frutas frescas!`;
+            })
+            .catch(() => document.getElementById('weather-info').textContent = 'Clima no disponible.');
+        
+        // Inicializar
+        renderProducts();
+        updateCartCount();
+        
+        // Formulario de contacto
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Mensaje enviado con éxito. ¡Te responderemos pronto!');
+        });
+    </script>
+</body>
+</html>
